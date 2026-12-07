@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIP - Աշխատանքային գրաֆիկ</title>
+<style>
+body{background:#0b2e1f;color:#fff;font-family:Arial;padding:12px}
+h1{color:#d4af37;text-align:center}
+.card{background:#123a28;border:1px solid #d4af37;border-radius:10px;padding:12px;margin-top:10px}
+input,select{width:100%;padding:10px;margin:5px 0;border-radius:8px}
+button.btn{background:#d4af37;color:#000;border:0;padding:10px;border-radius:8px;width:100%;font-weight:bold}
+.item{background:#0b2e1f;border:1px solid #444;padding:8px;border-radius:8px;margin:5px 0}
+</style>
+</head>
+<body>
+<h1>TRIP — ԱՇԽԱՏԱՆՔԱՅԻՆ ԳՐԱՖԻԿ</h1>
+<div class="card">
+<h3>Ավելացնել աշխատակից</h3>
+<input id="empName" placeholder="Աշխատակցի անունը">
+<select id="empRole">
+<option>Ադմինիստրատոր</option><option>Դիլեր</option><option>Գանձապահ</option>
+<option>Մատուցող / Բրաշ / Հոսթես</option><option>Պահակ</option><option>Մաքրություն</option>
+<option>Բար</option><option>Մենեջեր</option><option>TD</option>
+</select>
+<button class="btn" onclick="addEmp()">+ Ավելացնել աշխատակից</button>
+<div id="empList"></div>
+</div>
+<script>
+let emps=JSON.parse(localStorage.getItem('trip_emps')||'[]');
+function save(){localStorage.setItem('trip_emps',JSON.stringify(emps));render();}
+function addEmp(){let n=document.getElementById('empName').value.trim();let r=document.getElementById('empRole').value;if(!n)return alert('Գրիր անունը');emps.push({n,r});document.getElementById('empName').value='';save();}
+function render(){document.getElementById('empList').innerHTML=emps.map((x,i)=>`<div class="item"><b>${x.n}</b> — ${x.r} <button onclick="emps.splice(${i},1);save()">Ջնջել</button></div>`).join('')||'Դեռ աշխատակիցներ չկան';}
+render();
+</script>
+</body>
+</html>
