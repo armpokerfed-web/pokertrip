@@ -1,0 +1,12 @@
+{
+  "name": "pokertrip",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
