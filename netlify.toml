@@ -1,0 +1,49 @@
+[build]
+  command = "mkdir -p dist && cp index.html app.js style.css grafik.html dist/"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/api"
+  to = "/.netlify/functions/api"
+  status = 200
+
+[[redirects]]
+  from = "/td"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/td/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/tv"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/tv/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
