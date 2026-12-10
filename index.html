@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="hy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092c20">
-  <title>TRIP OPEN CUP</title>
+  <title>PokerTrip</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap');
 :root{color-scheme:dark;--bg:#071c15;--surface:#103b2c;--gold:#e4c077;--muted:#a9beb0;--line:#315b47}
@@ -12,16 +12,50 @@
 @media(max-width:700px){.header{padding:0 16px;height:auto;min-height:75px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.brand{font-size:21px}nav{gap:13px;font-size:10px}main{padding:24px 18px 60px}.hero{grid-template-columns:1fr;min-height:0;padding:40px 0 65px;gap:0}.suit{display:none}.grid{grid-template-columns:1fr}.card{padding:20px}.form-row button{width:100%}.page-title{font-size:38px}}
 .tv-mode .header,.tv-mode footer{display:none}
 .table-wrap{overflow-x:auto;margin-top:20px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid #ffffff1a}th{color:var(--gold);font-size:12px}td{overflow-wrap:anywhere}
+.logo-placeholder{display:none}
+.public-home .header{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:0;padding:16px 20px 0;border-bottom:0}
+.public-home .logo-placeholder{display:block;width:min(88vw,640px);height:clamp(120px,24vw,210px);margin:0 auto}
+.public-home .brand,.public-home nav,.public-home>footer{display:none}
+.public-home main{max-width:1020px;padding:0 22px 64px;min-height:0}
+.public-home .languages{justify-content:center;margin:0 0 24px}
+.public-home .languages button{font-size:11px;letter-spacing:0;text-transform:none;padding:9px 12px}
+.public-home h1,.public-home h2,.public-home h3{color:var(--gold)}
+.public-home .hero{min-height:0;display:block;padding:18px 0 36px}
+.public-home .hero h1{font-size:clamp(42px,8vw,78px);margin:8px 0 12px}
+.public-home .hero .eyebrow{margin-bottom:8px}
+.public-home .hero p{font-size:14px;color:#f7f5e9}
+.public-home .trip-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 38px}
+.public-home .trip-stat,.public-home .trip-card{background:#103b2cbb;border:1px solid var(--line);border-radius:8px;padding:20px}
+.public-home .trip-stat span,.public-home .trip-fact span{display:block;color:var(--muted);font-size:12px}
+.public-home .trip-stat strong{display:block;color:var(--gold);font-size:18px;margin-top:8px}
+.public-home .trip-section{margin:0 0 26px}
+.public-home .trip-section>h2{font-size:clamp(25px,4vw,36px);margin-bottom:16px}
+.public-home .trip-card h3{font-size:18px;margin:0 0 10px}
+.public-home .trip-card p,.public-home .trip-card li{font-size:13px;line-height:1.65;color:#f3f5ef}
+.public-home .trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.public-home .trip-facts{display:grid;gap:12px;margin:18px 0 22px}
+.public-home .trip-fact strong{display:block;font-size:15px;margin-top:3px}
+.public-home .trip-button{display:inline-block;background:#8b6a2c;border:1px solid #8b6a2c;color:#fff4d8;padding:13px 20px;font-size:12px;font-weight:700;letter-spacing:.03em;border-radius:4px}
+.public-home .trip-button:hover{background:#a17c37}
+.public-home .process-list{list-style:none;padding:0;margin:0}
+.public-home .process-list li{padding:9px 0;border-top:1px solid #ffffff1a}
+.public-home .process-list strong{color:var(--gold);margin-right:8px}
+.public-home .trip-note{font-size:13px!important}
+.public-home .trip-footer{margin-top:34px;padding:24px 0 0;border-top:1px solid #ffffff20;text-align:center}
+.public-home .trip-footer p{font-size:12px;line-height:1.8;margin:4px 0;color:#f7f5e9}
+.public-home .trip-footer .company{color:var(--gold)}
+@media(max-width:600px){.public-home .trip-grid{grid-template-columns:1fr}.public-home .trip-stats{gap:7px}.public-home .trip-stat{padding:13px 10px}.public-home .trip-stat strong{font-size:15px}.public-home main{padding-right:16px;padding-left:16px}}
   </style>
 </head>
 <body>
   <header class="header">
+    <div class="logo-placeholder" aria-hidden="true"></div>
     <a class="brand" href="/">TRIP <span>OPEN CUP</span></a>
     <nav aria-label="Navigation">
       <a href="/">HOME</a><a href="/td">TD</a><a href="/tv">TV</a><a href="/admin">ADMIN</a>
     </nav>
   </header>
-  <main id="app"><p class="loading">TRIP OPEN CUP</p></main>
+  <main id="app"></main>
   <div id="notice" role="status" aria-live="polite"></div>
   <footer>TRIP OPEN CUP <span>♠</span> POKER TOGETHER</footer>
 <script>
@@ -31,7 +65,7 @@ const page = location.pathname.replace(/\/+$/, '') || '/';
 let token = sessionStorage.getItem('trip-token') || '';
 let state = null;
 let displayedData = '';
-let language = localStorage.getItem('trip-language') || 'ru';
+let language = localStorage.getItem('trip-language') || 'hy';
 let messageTimer;
 if (page === '/tv') document.body.classList.add('tv-mode');
 
@@ -39,6 +73,77 @@ const words = {
   ru: { tag: 'Покер объединяет', intro: 'Место, где встречаются азарт, мастерство и лучшие моменты за покерным столом.', join: 'Зарегистрироваться', about: 'Игра начинается здесь', aboutText: 'TRIP OPEN CUP — турнир для тех, кто любит покер. Регистрируйтесь, следите за игрой и становитесь частью сообщества TRIP.', registration: 'Регистрация игрока', registrationText: 'Оставьте своё имя, чтобы присоединиться к игре.', name: 'Имя и фамилия', send: 'Отправить заявку', success: 'Вы зарегистрированы!' },
   hy: { tag: 'Պոկերը միավորում է', intro: 'Վայր, որտեղ հանդիպում են խաղը, վարպետությունն ու պոկերի լավագույն պահերը։', join: 'Գրանցվել', about: 'Խաղը սկսվում է այստեղ', aboutText: 'TRIP OPEN CUP-ը մրցաշար է պոկեր սիրողների համար։ Գրանցվեք, հետևեք խաղին և միացեք TRIP համայնքին։', registration: 'Խաղացողի գրանցում', registrationText: 'Մուտքագրեք ձեր անունը՝ խաղին միանալու համար։', name: 'Անուն և ազգանուն', send: 'Ուղարկել հայտը', success: 'Դուք գրանցված եք։' },
   en: { tag: 'Poker brings us together', intro: 'A place where skill, excitement and the best moments at the poker table come together.', join: 'Register to play', about: 'The game starts here', aboutText: 'TRIP OPEN CUP is a tournament for people who love poker. Register, follow the action and become part of the TRIP community.', registration: 'Player registration', registrationText: 'Leave your name to join the game.', name: 'Full name', send: 'Submit registration', success: 'You are registered!' }
+};
+const homeCopy = {
+  hy: {
+    company: 'ԹՐԻՓ» սպորտային պոկերի ինտելեկտուալ ակումբ ՍՊԸ',
+    intro: 'Առաջին քայլը մրցաշարային պոկերում՝ ընկերական մթնոլորտում։',
+    opening: 'Բացումը', openingDate: 'Հունվար 2027', start: 'Մեկնարկ', time: '18:00', stack: 'Ստեկ', chips: '20 000',
+    openClub: 'TRIP OPEN CLUB', openIntro: 'Բացման մրցաշարի գրանցումը Երևանում արդեն մեկնարկել է։',
+    when: 'Երբ', date: 'Դեկտեմբեր 2026', where: 'Որտեղ', place: 'Երևան, Վարդանանց 15/2', format: 'Ձևաչափ', game: "Texas Hold'em No-Limit", register: 'Գրանցվել մրցաշարին',
+    competition: 'Մրցաշարերի մրցակցային համակարգ', process: 'Կազմակերպչական գործընթաց',
+    steps: ['01 Մասնակիցների պաշտոնական գրանցում', '02 Մրցումների պաշտոնական կանոնակարգի հաստատում', '03 Մրցավարական վերահսկողություն և մրցումների արդյունքների պաշտոնական արձանագրում', '04 Մասնակիցների արդյունքների հիման վրա վարկանիշային միավորների հաշվարկ', '05 Կազմակերպչի կողմից վարկանիշային աղյուսակի վարում', '06 Լավագույն մարզական արդյունքներ ցուցաբերած մասնակիցների առանձնացում'],
+    fee: 'Դուք վճարում եք միայն կազմակերպչական վճար՝ միջոցառման, դիլերի, գույքի և վարկանիշի համար։',
+    gameLabel: '1.2 · Խաղատեսակ', games: 'Ինչ ենք խաղում',
+    gameTypes: ['No Limit Texas Hold’em - Աշխարհի ամենահայտնի մրցաշարային պոկերը՝ առանց խաղադրույքի սահմանափակման։', 'Omaha Օմախա - Չորս անձնական քարտ և ավելի շատ կոմբինացիաներ՝ փորձառու մտածողների համար։', 'Freezeout - Մեկ մուտք՝ մեկ ստեկ․ առանց վերագնումների։ Մրցաշարը շարունակվում է մինչև վերջին խաղացողը։'],
+    rulesLabel: '02 · Մասնակիցներ և խաղի կանոններ', rules: 'Ազնիվ խաղ՝ առանց դրամի', age: '18+',
+    ruleItems: ['2.1 Տարիքային շեմ - Մասնակցությունը 18 տարեկանից սկսած։', '2.2 Խաղի կարգավիճակ - Ակումբի գործունեությունը խաղադրույքով խաղ չէ, քանի որ բացակայում են խաղադրույքը և դրամական շահումը։', '2.3 Խաղային արժեք - Մենք խաղում ենք ոչ թե դրամով, այլ վարկանիշային միավորներով։ Խաղաքարերը պայմանական են և դրամական արժեք չունեն։'],
+    rankingLabel: '📊 · Վարկանիշ', ranking: 'Սեզոնի վարկանիշային աղյուսակ',
+    rankingIntro: 'Յուրաքանչյուր հաղթանակ սեզոնի վարկանիշում միավորներ է տալիս և բարձրացնում խաղացողին աղյուսակում։',
+    rankingText: 'Միավորները հաշվարկվում են TRIP ակումբի աղյուսակով։ Աղյուսակը վարում է կազմակերպիչը, իսկ սեզոնի ավարտին առանձնացվում են լավագույն մարզական արդյունքներ ցուցաբերած մասնակիցները։',
+    season: 'Սեզոն 2026/27 - Շուտով', points: '1 — միավոր, 2 — միավոր, 3 — միավոր, 4 — միավոր, 5 — միավոր',
+    rankingNote: 'Աղյուսակը կլրացվի առաջին մրցաշարից հետո՝ Դեկտեմբեր 2026։',
+    structureLabel: '03 · Մրցաշարի կառուցվածք', structure: 'Ինչպես է անցնում երեկոն',
+    structureItems: ['20 000 ֆիշկա - Մեկնարկային ստեկ', '18:00 ժամ - Մրցաշարի մեկնարկ', '4 մակարդակ - Ուշ գրանցում՝ առաջին 4 մակարդակի ընթացքում'],
+    contact: 'Մուտք դեպի Ակումբ', legal: 'TRIP - «ԹՐԻՓ» սպորտային պոկերի ինտելեկտուալ ակումբ ՍՊԸ',
+    ageNotice: '18+ · Խաղ վարկանիշային միավորներով՝ առանց դրամական շահման'
+  },
+  ru: {
+    company: 'ООО «ТРИП» — интеллектуальный спортивный покерный клуб',
+    intro: 'Первый шаг в турнирном покере — в дружеской атмосфере.',
+    opening: 'Открытие', openingDate: 'Январь 2027', start: 'Начало', time: '18:00', stack: 'Стек', chips: '20 000',
+    openClub: 'TRIP OPEN CLUB', openIntro: 'Регистрация на турнир открытия в Ереване уже началась.',
+    when: 'Когда', date: 'Декабрь 2026', where: 'Где', place: 'Ереван, Вардананц 15/2', format: 'Формат', game: 'Texas Hold’em No-Limit', register: 'Зарегистрироваться на турнир',
+    competition: 'Соревновательная система турниров', process: 'Организационный процесс',
+    steps: ['01 Официальная регистрация участников', '02 Утверждение официального регламента соревнований', '03 Судейский контроль и официальная фиксация результатов соревнований', '04 Расчёт рейтинговых очков на основе результатов участников', '05 Ведение рейтинговой таблицы организатором', '06 Выделение участников с лучшими спортивными результатами'],
+    fee: 'Вы оплачиваете только организационный взнос — за мероприятие, дилера, инвентарь и рейтинг.',
+    gameLabel: '1.2 · Виды игры', games: 'Во что мы играем',
+    gameTypes: ['No Limit Texas Hold’em — самый популярный в мире турнирный покер без ограничения ставок.', 'Omaha — четыре карманные карты и больше комбинаций для опытных игроков.', 'Freezeout — один вход, один стек, без повторных входов. Турнир продолжается до последнего игрока.'],
+    rulesLabel: '02 · Участники и правила игры', rules: 'Честная игра без денег', age: '18+',
+    ruleItems: ['2.1 Возрастной порог — участие с 18 лет.', '2.2 Статус игры — деятельность клуба не является игрой на деньги, поскольку отсутствуют ставки и денежный выигрыш.', '2.3 Игровая ценность — мы играем не на деньги, а на рейтинговые очки. Фишки условные и не имеют денежной стоимости.'],
+    rankingLabel: '📊 · Рейтинг', ranking: 'Рейтинговая таблица сезона',
+    rankingIntro: 'Каждая победа приносит очки в рейтинг сезона и поднимает игрока в таблице.',
+    rankingText: 'Очки рассчитываются по таблице клуба TRIP. Таблицу ведёт организатор, а по окончании сезона выделяются участники с лучшими спортивными результатами.',
+    season: 'Сезон 2026/27 — скоро', points: '1 — очко, 2 — очко, 3 — очко, 4 — очко, 5 — очко',
+    rankingNote: 'Таблица будет заполнена после первого турнира — Декабрь 2026.',
+    structureLabel: '03 · Структура турнира', structure: 'Как проходит вечер',
+    structureItems: ['20 000 фишек — стартовый стек', '18:00 — начало турнира', '4 уровня — поздняя регистрация в течение первых 4 уровней'],
+    contact: 'Вход в клуб', legal: 'TRIP — интеллектуальный спортивный покерный клуб ООО «ТРИП»',
+    ageNotice: '18+ · Игра на рейтинговые очки, без денежного выигрыша'
+  },
+  en: {
+    company: 'TRIP Sports Intellectual Poker Club LLC',
+    intro: 'The first step in tournament poker—in a friendly atmosphere.',
+    opening: 'Opening', openingDate: 'January 2027', start: 'Start', time: '18:00', stack: 'Stack', chips: '20,000',
+    openClub: 'TRIP OPEN CLUB', openIntro: 'Registration for the opening tournament in Yerevan has started.',
+    when: 'When', date: 'December 2026', where: 'Where', place: '15/2 Vardanants, Yerevan', format: 'Format', game: 'Texas Hold’em No-Limit', register: 'Register for the tournament',
+    competition: 'Competitive tournament system', process: 'Organizational process',
+    steps: ['01 Official participant registration', '02 Approval of the official competition regulations', '03 Referee oversight and official recording of competition results', '04 Calculation of ranking points based on participant results', '05 Organizer maintains the ranking table', '06 Recognition of participants with the best sporting results'],
+    fee: 'You pay only an organizational fee for the event, dealer, equipment, and ranking.',
+    gameLabel: '1.2 · Game types', games: 'What we play',
+    gameTypes: ['No Limit Texas Hold’em — the world’s most popular tournament poker, with no betting limit.', 'Omaha — four hole cards and more combinations for experienced thinkers.', 'Freezeout — one entry, one stack, no rebuys. The tournament continues until the last player remains.'],
+    rulesLabel: '02 · Participants and game rules', rules: 'Fair play without money', age: '18+',
+    ruleItems: ['2.1 Age limit — participation is open from age 18.', '2.2 Game status — the club’s activity is not gambling, as there are no bets or cash prizes.', '2.3 Game value — we play for ranking points, not money. Chips are for play only and have no monetary value.'],
+    rankingLabel: '📊 · Ranking', ranking: 'Season ranking table',
+    rankingIntro: 'Every win earns season ranking points and moves the player up the table.',
+    rankingText: 'Points are calculated using the TRIP club table. The organizer maintains the table, and participants with the best sporting results are recognized at the end of the season.',
+    season: '2026/27 season — coming soon', points: '1 — point, 2 — points, 3 — points, 4 — points, 5 — points',
+    rankingNote: 'The table will be filled after the first tournament — December 2026.',
+    structureLabel: '03 · Tournament structure', structure: 'How the evening goes',
+    structureItems: ['20,000 chips — starting stack', '18:00 — tournament start', '4 levels — late registration during the first 4 levels'],
+    contact: 'Club entrance', legal: 'TRIP — TRIP Sports Intellectual Poker Club LLC',
+    ageNotice: '18+ · Game for ranking points, with no cash prizes'
+  }
 };
 const adminWords = {
   ru: { login: 'Вход', prompt: 'Введите общий пароль TD и Admin.', password: 'Пароль', signIn: 'Войти', settings: 'Для настройки задайте переменную TRIP_ADMIN_PASSWORD в Netlify → Site configuration → Environment variables (поле Value), затем заново опубликуйте сайт.', logout: 'Выйти', players: 'Игроки', delete: 'Удалить', deleteAll: 'Удалить всех игроков', empty: 'Пока нет игроков', rating: 'Рейтинг', formula: 'Очки за турнир: 10 × (число участников − место + 1).', history: 'Для прежних турниров число участий доступно только для текущего турнира.', search: 'Поиск по имени', placeholder: 'Имя игрока', place: 'Место', name: 'Имя', points: 'Очки', tournaments: 'Турниры', confirm: 'Подтвердить удаление игрока?', confirmAll: 'Удалить всех игроков? Это действие нельзя отменить.' },
@@ -49,7 +154,7 @@ const adminErrors = {
   hy: { 'Неверный пароль': 'Սխալ գաղտնաբառ', 'Требуется вход': 'Անհրաժեշտ է մուտք գործել', 'Пароль не настроен: задайте TRIP_ADMIN_PASSWORD в Netlify': 'Գաղտնաբառը սահմանված չէ․ սահմանեք TRIP_ADMIN_PASSWORD-ը Netlify-ում', 'Слишком много попыток. Попробуйте через 15 минут.': 'Չափազանց շատ փորձեր։ Կրկին փորձեք 15 րոպե անց։', 'Игрок не найден': 'Խաղացողը չի գտնվել', 'Нельзя удалить участника активного турнира': 'Հնարավոր չէ ջնջել ընթացիկ մրցաշարի մասնակցին', 'Нельзя удалить участников активного турнира': 'Հնարավոր չէ ջնջել ընթացիկ մրցաշարի մասնակիցներին', 'Данные изменились. Повторите действие.': 'Տվյալները փոխվել են։ Կրկնեք գործողությունը։', 'Ошибка сервера. Попробуйте позже.': 'Սերվերի սխալ։ Փորձեք ավելի ուշ։', 'Ошибка соединения': 'Կապի սխալ' },
   en: { 'Неверный пароль': 'Incorrect password', 'Требуется вход': 'Sign in required', 'Пароль не настроен: задайте TRIP_ADMIN_PASSWORD в Netlify': 'Password not configured: set TRIP_ADMIN_PASSWORD in Netlify', 'Слишком много попыток. Попробуйте через 15 минут.': 'Too many attempts. Try again in 15 minutes.', 'Игрок не найден': 'Player not found', 'Нельзя удалить участника активного турнира': 'Cannot delete a player in an active tournament', 'Нельзя удалить участников активного турнира': 'Cannot delete players in an active tournament', 'Данные изменились. Повторите действие.': 'Data changed. Please try again.', 'Ошибка сервера. Попробуйте позже.': 'Server error. Try again later.', 'Ошибка соединения': 'Connection error' }
 };
-const languageButtons = () => `<div class="languages">${['ru', 'hy', 'en'].map(l => `<button type="button" data-language="${l}" class="${language === l ? 'active' : ''}">${l.toUpperCase()}</button>`).join('')}</div>`;
+const languageButtons = () => `<div class="languages">${[['hy', 'Հայերեն'], ['ru', 'Русский'], ['en', 'English']].map(([l, label]) => `<button type="button" data-language="${l}" class="${language === l ? 'active' : ''}">${label}</button>`).join('')}</div>`;
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const time = seconds => `${String(Math.floor(Math.max(0, seconds) / 60)).padStart(2, '0')}:${String(Math.max(0, seconds) % 60).padStart(2, '0')}`;
 function notify(text) {
@@ -82,11 +187,19 @@ function displayKey() {
   return JSON.stringify([state?.players, state?.staff, t && [t.name, t.started, t.finished, t.entries]]);
 }
 function home() {
-  const w = words[language] || words.ru;
+  const w = homeCopy[language] || homeCopy.hy;
+  document.body.classList.add('public-home');
   document.documentElement.lang = language;
-  app.innerHTML = `<div class="languages">${['ru', 'hy', 'en'].map(l => `<button type="button" data-language="${l}" class="${language === l ? 'active' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
-    <section class="hero"><div><p class="eyebrow">${w.tag} · ♠</p><h1>TRIP<br><span class="gold">OPEN CUP</span></h1><p>${w.intro}</p><a class="button" href="#register">${w.join} →</a></div><div class="suit" aria-hidden="true">♠</div></section>
-    <section class="grid"><div class="card"><p class="eyebrow">01 / TRIP OPEN CUP</p><h2>${w.about}</h2><p>${w.aboutText}</p></div><div class="card" id="register"><p class="eyebrow">02 / JOIN THE TABLE</p><h2>${w.registration}</h2><p>${w.registrationText}</p><form data-form="register" class="form-row"><label>${w.name}<input name="name" maxlength="100" required autocomplete="name"></label><button>${w.send}</button></form></div></section>`;
+  app.innerHTML = `${languageButtons()}
+    <section class="hero"><p class="eyebrow">${w.company}</p><h1>PokerTrip</h1><p>${w.intro}</p></section>
+    <section class="trip-stats" aria-label="${w.opening}"><div class="trip-stat"><span>${w.opening}</span><strong>${w.openingDate}</strong></div><div class="trip-stat"><span>${w.start}</span><strong>${w.time}</strong></div><div class="trip-stat"><span>${w.stack}</span><strong>${w.chips}</strong></div></section>
+    <section class="trip-section trip-card"><p class="eyebrow">${w.openClub}</p><h2>${w.openIntro}</h2><div class="trip-facts"><div class="trip-fact"><span>${w.when}</span><strong>${w.date}</strong></div><div class="trip-fact"><span>${w.where}</span><strong>${w.place}</strong></div><div class="trip-fact"><span>${w.format}</span><strong>${w.game}</strong></div></div><a class="trip-button" href="https://app.pokertrip.am">${w.register}</a></section>
+    <section class="trip-section"><h2>${w.competition}</h2><div class="trip-card"><h3>${w.process}</h3><ul class="process-list">${w.steps.map(step => `<li><strong>${step.slice(0, 2)}</strong>${step.slice(3)}</li>`).join('')}</ul></div><p class="trip-note">${w.fee}</p></section>
+    <section class="trip-section"><div class="trip-grid"><div class="trip-card"><p class="eyebrow">${w.gameLabel}</p><h2>${w.games}</h2>${w.gameTypes.map(text => `<p>${text}</p>`).join('')}</div>
+      <div class="trip-card"><p class="eyebrow">${w.rulesLabel}</p><h2>${w.rules}</h2><h3>${w.age}</h3>${w.ruleItems.map(text => `<p>${text}</p>`).join('')}</div></div></section>
+    <section class="trip-section trip-card"><p class="eyebrow">${w.rankingLabel}</p><h2>${w.ranking}</h2><p>${w.rankingIntro}</p><p>${w.rankingText}</p><h3>${w.season}</h3><p>${w.points}</p><p>${w.rankingNote}</p></section>
+    <section class="trip-section trip-card"><p class="eyebrow">${w.structureLabel}</p><h2>${w.structure}</h2>${w.structureItems.map(text => `<p>${text}</p>`).join('')}</section>
+    <footer class="trip-footer"><h2>${w.contact}</h2><p><a href="tel:+37495799284">+374 95 799 284</a></p><p><a href="mailto:pokerclubtrip@gmail.com">pokerclubtrip@gmail.com</a></p><p class="company">${w.legal}</p><p><a href="tel:+37495799284">+374 95 799 284</a></p><p><a href="mailto:pokerclubtrip@gmail.com">pokerclubtrip@gmail.com</a></p><p>${w.place}</p><p>${w.ageNotice}</p></footer>`;
 }
 function login() {
   if (page === '/admin') {
@@ -141,6 +254,7 @@ function admin() {
 function render() {
   displayedData = displayKey();
   if (page === '/') return home();
+  document.body.classList.remove('public-home');
   if (page === '/tv') return renderTV();
   if (!token || !state?.players) return login();
   if (page === '/td') return td();
