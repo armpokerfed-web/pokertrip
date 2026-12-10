@@ -47,3 +47,22 @@ test('access tokens expire and require the configured password', () => {
   const old = '1';
   assert.equal(authorized(`${old}.${signature(old, password)}`, password), false);
 });
+
+test('manual controls and staff management', () => {
+  const state = initial();
+  apply(state, 'create', { name: 'Cup' }, 1000);
+  apply(state, 'register', { name: 'A' });
+  apply(state, 'register', { name: 'B' });
+  apply(state, 'start', {}, 1000);
+  apply(state, 'break', {}, 1000);
+  assert.equal(state.tournament.remaining, 900);
+  apply(state, 'next', {}, 1000);
+  assert.equal(state.tournament.level, 2);
+  assert.equal(state.tournament.break, false);
+  apply(state, 'register', { name: 'C' }, 1000);
+  assert.equal(state.tournament.entries.length, 2);
+  apply(state, 'addStaff', { name: 'Dealer', role: 'dealer' }, 1000);
+  assert.throws(() => apply(state, 'addStaff', { name: 'Invalid', role: 'other' }, 1000));
+  apply(state, 'deleteStaff', { id: state.staff[0].id }, 1000);
+  assert.equal(state.staff.length, 0);
+});

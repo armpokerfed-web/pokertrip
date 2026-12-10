@@ -3,8 +3,10 @@ const notice = document.querySelector('#notice');
 const page = location.pathname.replace(/\/+$/, '') || '/';
 let token = sessionStorage.getItem('trip-token') || '';
 let state = null;
+let displayedData = '';
 let language = localStorage.getItem('trip-language') || 'ru';
 let messageTimer;
+if (page === '/tv') document.body.classList.add('tv-mode');
 
 const words = {
   ru: { tag: 'Покер объединяет', intro: 'Место, где встречаются азарт, мастерство и лучшие моменты за покерным столом.', join: 'Зарегистрироваться', about: 'Игра начинается здесь', aboutText: 'TRIP OPEN CUP — турнир для тех, кто любит покер. Регистрируйтесь, следите за игрой и становитесь частью сообщества TRIP.', registration: 'Регистрация игрока', registrationText: 'Оставьте своё имя, чтобы присоединиться к игре.', name: 'Имя и фамилия', send: 'Отправить заявку', success: 'Вы зарегистрированы!' },
@@ -32,9 +34,15 @@ async function refresh(renderPage = false) {
     sessionStorage.removeItem('trip-token');
     renderPage = true;
   }
+  const focused = document.activeElement?.matches('input, select, textarea');
+  if (!focused && token && state.players && displayKey() !== displayedData) renderPage = true;
   if (renderPage) render();
   else if (page === '/tv') renderTV();
   else updateTimer();
+}
+function displayKey() {
+  const t = state?.tournament;
+  return JSON.stringify([state?.players, state?.staff, t && [t.name, t.started, t.finished, t.entries]]);
 }
 function home() {
   const w = words[language] || words.ru;
@@ -86,6 +94,7 @@ function admin() {
     <section class="card"><h2>Персонал</h2><form data-form="addStaff" class="form-row"><label>Имя<input name="name" maxlength="100" required></label><label>Должность<select name="role">${Object.entries(roles).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label><button>Добавить</button></form><ul class="list">${state.staff.map(p => `<li><span>${escapeHTML(p.name)} · ${roles[p.role] || ''}</span><button class="danger" data-action="deleteStaff" data-id="${p.id}">Удалить</button></li>`).join('') || '<li class="muted">Пока нет сотрудников</li>'}</ul></section></div>`;
 }
 function render() {
+  displayedData = displayKey();
   if (page === '/') return home();
   if (page === '/tv') return renderTV();
   if (!token || !state?.players) return login();
