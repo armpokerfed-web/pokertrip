@@ -47,7 +47,16 @@ function viewTournament(t) {
   return { ...t, blinds: pair, untilBreak, total: t.entries.length, left: t.entries.filter(e => !e.place).length };
 }
 
+function updateTournamentCounts(state) {
+  for (const p of state.players) {
+    if (!Number.isInteger(p.tournaments) || p.tournaments < 0) {
+      p.tournaments = state.tournament?.started && state.tournament.entries.some(e => e.id === p.id) ? 1 : 0;
+    }
+  }
+}
+
 function apply(state, action, input, now = Date.now()) {
+  updateTournamentCounts(state);
   const t = state.tournament;
   updateClock(t, now);
   const player = id => state.players.find(p => p.id === id) || fail('Игрок не найден');
@@ -57,7 +66,7 @@ function apply(state, action, input, now = Date.now()) {
       const name = clean(input.name);
       if (!name) fail('Введите имя игрока');
       if (state.players.some(p => p.name.toLocaleLowerCase() === name.toLocaleLowerCase())) fail('Игрок с таким именем уже зарегистрирован');
-      const p = { id: randomUUID(), name, points: 0 };
+      const p = { id: randomUUID(), name, points: 0, tournaments: 0 };
       state.players.push(p);
       if (t && !t.started) t.entries.push({ id: p.id });
       break;
@@ -81,6 +90,7 @@ function apply(state, action, input, now = Date.now()) {
       tournament();
       if (!t.started && t.entries.length < 2) fail('Добавьте минимум двух игроков');
       if (t.finished) fail('Турнир завершён');
+      if (!t.started) for (const entry of t.entries) player(entry.id).tournaments++;
       t.started = true;
       t.running = true;
       t.updatedAt = now;
@@ -124,6 +134,11 @@ function apply(state, action, input, now = Date.now()) {
       if (t && t.started && !t.finished && t.entries.some(e => e.id === input.id)) fail('Нельзя удалить участника активного турнира');
       state.players = state.players.filter(p => p.id !== input.id);
       if (t) t.entries = t.entries.filter(e => e.id !== input.id);
+      break;
+    case 'deleteAllPlayers':
+      if (t && t.started && !t.finished && t.entries.length) fail('Нельзя удалить участников активного турнира');
+      state.players = [];
+      if (t) t.entries = [];
       break;
     case 'addStaff': {
       const name = clean(input.name);
@@ -173,6 +188,7 @@ exports.handler = async event => {
     if (event.httpMethod === 'GET') {
       const state = await store.get('state', { type: 'json' }) || initial();
       updateClock(state.tournament);
+      updateTournamentCounts(state);
       const t = viewTournament(state.tournament);
       if (authorized(event.headers.authorization || '', password)) return response(200, { ...state, tournament: t });
       return response(200, { tournament: t && { name: t.name, level: t.level, break: t.break, remaining: t.remaining, running: t.running, finished: t.finished, blinds: t.blinds, untilBreak: t.untilBreak, total: t.total, left: t.left } });
