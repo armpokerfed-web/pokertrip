@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d30">
+  <title>TRIP OPEN CUP</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="TRIP OPEN CUP"><span class="brand-mark">T</span><span>TRIP<small>OPEN CUP</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/" data-i18n="navHome">Главная</a>
+      <a href="/td" data-i18n="navTd">TD</a>
+      <a href="/tv" data-i18n="navTv">TV</a>
+      <a href="/admin" data-i18n="navAdmin">Admin</a>
+    </nav>
+    <label class="language-picker"><span class="sr-only" data-i18n="language">Язык</span>
+      <select id="language" aria-label="Language">
+        <option value="ru">RU</option><option value="hy">HY</option><option value="en">EN</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section id="homePage" class="page home-page" hidden>
+      <div class="hero">
+        <div class="eyebrow" data-i18n="welcome">Добро пожаловать в TRIP</div>
+        <h1>TRIP<br><span>OPEN CUP</span></h1>
+        <p data-i18n="heroCopy">Игра. Стратегия. Атмосфера.</p>
+        <a class="button button-gold" href="#registration" data-i18n="registerCta">Зарегистрироваться</a>
+      </div>
+      <section class="content-section">
+        <div class="section-heading"><span class="eyebrow" data-i18n="aboutEyebrow">О турнире</span><h2 data-i18n="aboutTitle">Встречаемся за столом</h2></div>
+        <div class="info-grid">
+          <article class="info-card"><span class="card-icon">♠</span><h3 data-i18n="eventInfo">Информация</h3><p data-i18n="eventDescription">TRIP OPEN CUP — турнирная серия для тех, кто любит покер и хорошую игру.</p></article>
+          <article class="info-card"><span class="card-icon">◷</span><h3 data-i18n="eventFormat">Формат</h3><p data-i18n="formatDescription">Живой покер, честная игра и незабываемая атмосфера.</p></article>
+          <article class="info-card"><span class="card-icon">⌖</span><h3 data-i18n="eventVenue">Место встречи</h3><p data-i18n="venueDescription">TRIP Poker Club</p></article>
+        </div>
+      </section>
+      <section id="registration" class="content-section registration-section">
+        <div class="section-heading"><span class="eyebrow" data-i18n="registrationEyebrow">Твоё место за столом</span><h2 data-i18n="registrationTitle">Регистрация игрока</h2></div>
+        <form id="registrationForm" class="form-card">
+          <label><span data-i18n="playerName">Имя и фамилия</span><input name="name" autocomplete="name" maxlength="80" required></label>
+          <label><span data-i18n="playerPhone">Телефон</span><input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
+          <button class="button button-gold" type="submit" data-i18n="submitRegistration">Отправить заявку</button>
+          <p id="registrationMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+    </section>
+
+    <section id="tdPage" class="page app-page" hidden>
+      <div class="page-heading"><span class="eyebrow">TRIP · TOURNAMENT DIRECTOR</span><h1 data-i18n="tdTitle">Управление турниром</h1></div>
+      <form id="tdLogin" class="form-card access-card">
+        <h2 data-i18n="secureAccess">Защищённый доступ</h2>
+        <p data-i18n="passwordHint">Введите пароль TD / Admin.</p>
+        <label><span data-i18n="password">Пароль</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-gold" type="submit" data-i18n="login">Войти</button>
+        <p class="form-message" id="tdLoginMessage" role="status"></p>
+      </form>
+      <div id="tdDashboard" hidden>
+        <div class="toolbar"><div><p class="sync-status" data-i18n="sharedData">Синхронизация между устройствами включена</p><p id="adminActionMessage" class="form-message" role="status"></p></div><button class="button button-outline logout" type="button" data-logout data-i18n="logout">Выйти</button></div>
+        <form id="tournamentForm" class="form-card">
+          <h2 data-i18n="createTournament">Создать турнир</h2>
+          <label><span data-i18n="tournamentName">Название турнира</span><input name="name" maxlength="100" required></label>
+          <label><span data-i18n="tournamentDate">Дата и время</span><input name="date" type="datetime-local" required></label>
+          <p class="settings-summary" data-i18n="defaultSettings">Стартовый стек: 20 000 · уровни: 20 минут · перерыв 15 минут после 4 уровня</p>
+          <button class="button button-gold" type="submit" data-i18n="createTournament">Создать турнир</button>
+        </form>
+        <div id="tournamentPanel"></div>
+      </div>
+    </section>
+
+    <section id="tvPage" class="page tv-page" hidden>
+      <div class="tv-brand"><span class="brand-mark">T</span><span>TRIP<small>OPEN CUP</small></span></div>
+      <p class="eyebrow" id="tvStatus"></p>
+      <h1 id="tvTournament" data-i18n="waitingTournament">Ожидание турнира</h1>
+      <div class="tv-clock" id="tvClock">20:00</div>
+      <div class="tv-level"><span id="tvLevelName"></span><strong id="tvBlinds">100 / 200</strong></div>
+      <div class="tv-stats">
+        <div><strong id="tvPlayers">0 / 0</strong><span data-i18n="playersRemaining">ИГРОКОВ ОСТАЛОСЬ</span></div>
+        <div><strong id="tvBreak">—</strong><span id="tvBreakLabel" data-i18n="untilBreak">ДО ПЕРЕРЫВА</span></div>
+      </div>
+      <p class="tv-date" id="tvDate"></p>
+      <p id="tvConnection" class="tv-connection"></p>
+    </section>
+
+    <section id="adminPage" class="page app-page" hidden>
+      <div class="page-heading"><span class="eyebrow">TRIP · ADMIN</span><h1 data-i18n="adminTitle">Администрирование</h1></div>
+      <form id="adminLogin" class="form-card access-card">
+        <h2 data-i18n="secureAccess">Защищённый доступ</h2>
+        <p data-i18n="passwordHint">Введите пароль TD / Admin.</p>
+        <label><span data-i18n="password">Пароль</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-gold" type="submit" data-i18n="login">Войти</button>
+        <p class="form-message" id="adminLoginMessage" role="status"></p>
+      </form>
+      <div id="adminDashboard" hidden>
+        <div class="toolbar"><p class="sync-status" data-i18n="sharedData">Синхронизация между устройствами включена</p><button class="button button-outline logout" type="button" data-logout data-i18n="logout">Выйти</button></div>
+        <section class="form-card"><h2 data-i18n="allPlayers">Все игроки</h2>
+          <label><span data-i18n="searchPlayers">Поиск игроков</span><input id="playerSearch" type="search"></label>
+          <div id="adminPlayers" class="list"></div>
+        </section>
+        <section class="form-card"><h2 data-i18n="leaderboard">Рейтинг и очки</h2><div id="leaderboard" class="list"></div></section>
+        <section class="form-card"><h2 data-i18n="staff">Персонал</h2>
+          <form id="staffForm" class="staff-form">
+            <label><span data-i18n="staffName">Имя и фамилия</span><input name="name" maxlength="80" required></label>
+            <label><span data-i18n="staffRole">Должность</span><select name="role" id="staffRole"></select></label>
+            <button class="button button-gold" type="submit" data-i18n="addStaff">Добавить</button>
+          </form>
+          <div id="staffList" class="list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>TRIP OPEN CUP</span><span data-i18n="footerLine">Играем с уважением.</span></footer>
+</body>
+</html>
