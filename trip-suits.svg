@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none" stroke="#A68B4F" stroke-opacity=".16" stroke-width="1.3" stroke-linejoin="round">
+  <defs>
+    <path id="spade" d="M12 2C7 8 3 11 3 14.5a4 4 0 0 0 7.5 2L9 21h6l-1.5-4.5a4 4 0 0 0 7.5-2C21 11 17 8 12 2z"/>
+    <path id="heart" d="M12 21C5 15 2 11 2 7.5a4.5 4.5 0 0 1 10-1.5 4.5 4.5 0 0 1 10 1.5C22 11 19 15 12 21z"/>
+    <path id="diamond" d="M12 2l7.5 10L12 22 4.5 12z"/>
+    <path id="club" d="M12 3a4 4 0 0 1 3.4 6.1A4 4 0 1 1 13.6 16L15 21H9l1.4-5A4 4 0 1 1 8.6 9.1 4 4 0 0 1 12 3z"/>
+  </defs>
+  <use href="#club" transform="translate(22 26) scale(.75)"/>
+  <use href="#diamond" transform="translate(132 30) scale(.75)"/>
+  <use href="#heart" transform="translate(76 92) scale(.75)"/>
+  <use href="#spade" transform="translate(184 100) scale(.75)"/>
+  <use href="#diamond" transform="translate(24 158) scale(.75)"/>
+  <use href="#club" transform="translate(134 168) scale(.75)"/>
+</svg>

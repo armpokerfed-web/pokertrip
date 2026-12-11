@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p dist && cp index.html grafik.html trip-logo.png dist/"
+  command = "mkdir -p dist && cp index.html grafik.html trip-logo.png trip-cup.svg trip-suits.svg dist/"
   publish = "dist"
   functions = "netlify/functions"
 
