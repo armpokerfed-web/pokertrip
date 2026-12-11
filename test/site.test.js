@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
+const vm = require('node:vm');
 
 const page = readFileSync(new URL('../index.html', `file://${__filename}`), 'utf8');
 
@@ -31,4 +32,45 @@ test('homepage reserves a centered logo space and offers all three languages', (
 
 test('public homepage does not mention the federation', () => {
   assert.doesNotMatch(page, /federation/i);
+});
+
+test('homepage renders its content and registration in each language', () => {
+  const handlers = {};
+  const storage = {};
+  const app = {
+    innerHTML: '',
+    addEventListener: (event, handler) => { handlers[event] = handler; },
+    querySelector: () => ({ focus() {} })
+  };
+  const document = {
+    querySelector: () => app,
+    documentElement: {},
+    body: { classList: { add() {} } }
+  };
+  const localStorage = {
+    getItem: key => storage[key],
+    setItem: (key, value) => { storage[key] = value; }
+  };
+  vm.runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/i)[1], { document, localStorage });
+
+  for (const [language, address, registration] of [
+    ['hy', 'Երևան, Վարդանանց 15/2', 'Գրանցվել մրցաշարին'],
+    ['ru', 'Ереван, Вардананц 15/2', 'Зарегистрироваться на турнир'],
+    ['en', '15/2 Vardanants, Yerevan', 'Register for the tournament']
+  ]) {
+    handlers.click({ target: { closest: () => ({ dataset: { language } }) } });
+    assert.equal(document.documentElement.lang, language);
+    assert.equal(storage['trip-language'], language);
+    assert.match(app.innerHTML, /<h1>TRIP OPEN CUP<\/h1>/);
+    assert.ok(app.innerHTML.includes(address));
+    assert.ok(app.innerHTML.includes(registration));
+    assert.match(app.innerHTML, /href="https:\/\/app\.pokertrip\.am"/);
+    assert.doesNotMatch(app.innerHTML, /href="\/(?:td|tv|admin)"/i);
+  }
+});
+
+test('homepage contains no login or staff application views', () => {
+  assert.doesNotMatch(page, /function (?:login|renderTV)\s*\(/);
+  assert.doesNotMatch(page, /href="\/(?:td|tv|admin)"/i);
+  assert.doesNotMatch(page, /data-form="login"/);
 });
