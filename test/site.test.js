@@ -51,7 +51,7 @@ test('homepage renders its content and registration in each language', () => {
     getItem: key => storage[key],
     setItem: (key, value) => { storage[key] = value; }
   };
-  vm.runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1], { document, localStorage });
+  vm.runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/i)[1], { document, localStorage });
 
   for (const [language, address, registration] of [
     ['hy', 'Երևան, Վարդանանց 15/2', 'Գրանցվել մրցաշարին'],
