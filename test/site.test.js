@@ -24,10 +24,12 @@ test('public homepage contains the supplied Armenian TRIP content and registrati
   assert.ok(page.includes('href="mailto:pokerclubtrip@gmail.com"'));
 });
 
-test('homepage reserves a centered logo space and offers all three languages', () => {
-  assert.ok(page.includes('<div class="logo-placeholder" aria-hidden="true"></div>'));
+test('homepage displays the centered logo and offers all three languages', () => {
+  assert.ok(page.includes('<img class="logo" src="/trip-logo.png" alt="TRIP">'));
   assert.ok(page.includes("['hy', 'Հայերեն'], ['ru', 'Русский'], ['en', 'English']"));
-  assert.match(page, /width:min\(88vw,640px\);height:clamp\(120px,24vw,210px\)/);
+  assert.match(page, /width:min\(70vw,260px\);aspect-ratio:1;object-fit:cover;object-position:top;margin:0 auto/);
+  assert.ok(readFileSync(new URL('../trip-logo.png', `file://${__filename}`)).length > 0);
+  assert.match(readFileSync(new URL('../netlify.toml', `file://${__filename}`), 'utf8'), /cp index\.html grafik\.html trip-logo\.png dist\//);
 });
 
 test('public homepage does not mention the federation', () => {
