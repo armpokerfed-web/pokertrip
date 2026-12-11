@@ -25,9 +25,10 @@ test('public homepage contains the supplied Armenian TRIP content and registrati
 });
 
 test('homepage displays the centered logo and offers all three languages', () => {
-  assert.ok(page.includes('<img class="logo" src="/trip-logo.png" alt="TRIP">'));
+  assert.ok(page.includes('<img class="logo" src="trip-logo.png" alt="TRIP">'));
+  assert.doesNotMatch(page, /src="\/trip-logo\.png"/);
   assert.ok(page.includes("['hy', 'Հայերեն'], ['ru', 'Русский'], ['en', 'English']"));
-  assert.match(page, /width:min\(70vw,260px\);aspect-ratio:1;object-fit:cover;object-position:top;margin:0 auto/);
+  assert.match(page, /width:min\(55vw,200px\);height:auto;object-fit:contain;margin:0 auto/);
   assert.ok(readFileSync(new URL('../trip-logo.png', `file://${__filename}`)).length > 0);
   assert.match(readFileSync(new URL('../netlify.toml', `file://${__filename}`), 'utf8'), /cp index\.html grafik\.html trip-logo\.png dist\//);
 });
