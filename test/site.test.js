@@ -80,10 +80,10 @@ test('homepage renders its content and registration in each language', () => {
   };
   vm.runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/i)[1], { document, localStorage });
 
-  for (const [language, address, registration, levelNotice] of [
-    ['hy', 'Երևան, Վարդանանց 15/5', 'Գրանցվել մրցաշարին', 'Ուշ գրանցում՝ առաջին 4 մակարդակի ընթացքում'],
-    ['ru', 'Еревան, Вардананц 15/5', 'Зарегистрироваться на турнир', 'Поздняя регистрация — в течение первых 4 уровней'],
-    ['en', 'Yerevan, Vardanants 15/5', 'Register for the tournament', 'Late registration during the first 4 levels']
+  for (const [language, address, registration, levelNotice, opening, when, date, ratingNote] of [
+    ['hy', 'Երևան, Վարդանանց 15/5', 'Գրանցվել մրցաշարին', 'Ուշ գրանցում՝ առաջին 4 մակարդակի ընթացքում', 'Բացումը', 'Երբ', '20 հունվարի 2027', 'Աղյուսակը կլրացվի առաջին մրցաշարից հետո՝ 20 հունվարի 2027։'],
+    ['ru', 'Еревան, Вардананц 15/5', 'Зарегистрироваться на турнир', 'Поздняя регистрация — в течение первых 4 уровней', 'Открытие', 'Когда', '20 января 2027', 'Таблица будет заполнена после первого турнира — 20 января 2027.'],
+    ['en', 'Yerevan, Vardanants 15/5', 'Register for the tournament', 'Late registration during the first 4 levels', 'Opening', 'When', 'January 20, 2027', 'The table will be filled in after the first tournament — January 20, 2027.']
   ]) {
     handlers.click({ target: { closest: () => ({ dataset: { language } }) } });
     assert.equal(document.documentElement.lang, language);
@@ -95,6 +95,10 @@ test('homepage renders its content and registration in each language', () => {
     assert.ok(app.innerHTML.includes(registration));
     assert.ok(app.innerHTML.includes('TRIP OPEN CLUB'));
     assert.ok(app.innerHTML.includes(levelNotice));
+    assert.ok(app.innerHTML.includes(`<dt class="kicker">${opening}</dt><dd>${date}</dd>`));
+    assert.ok(app.innerHTML.includes(`<dt class="kicker">${when}</dt><dd>${date}</dd>`));
+    assert.ok(app.innerHTML.includes(`<p class="rating-note">${ratingNote}</p>`));
+    assert.doesNotMatch(app.innerHTML, /դեկտեմբեր 2026|декабрь 2026|december 2026/i);
     assert.ok(app.innerHTML.includes('>4</strong>'));
     for (const section of ['system', 'games', 'rules', 'rating', 'structure']) {
       assert.ok(app.innerHTML.includes(`href="#${section}"`));
