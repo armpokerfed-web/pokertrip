@@ -8,7 +8,7 @@
     <title>OPEN CUP · TRIP պոկերի ակումբ</title>
   <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+Armenian:wght@400;500;600&family=Noto+Serif+Armenian:wght@500;600&family=Noto+Sans:wght@400;500;600&display=swap');
-  :root{color-scheme:dark;--ink:#06211c;--gold:#d4af62;--cream:#fff;--line:rgba(212,175,98,.22)}
+  :root{color-scheme:dark;--ink:#0a2e22;--gold:#d4af62;--cream:#fff;--line:rgba(212,175,98,.38)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;min-height:100vh;background:var(--ink) url("trip-suits.svg") repeat;color:var(--cream);font-family:"Noto Sans Armenian","Noto Sans",system-ui,-apple-system,sans-serif}
@@ -18,61 +18,69 @@
   p,h1,h2,h3,dl,dd{margin:0}
   button{font:inherit}
   .container{width:min(100%,1152px);margin:0 auto;padding:0 20px}
-  .header{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid rgba(166,139,79,.15)}
+  .header{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid var(--line)}
   .header-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-  .brand-mark{width:60px;height:60px;border-radius:8px;background:url("trip-logo.png") center 50%/90px auto no-repeat}
+  .brand-mark{width:60px;height:60px;background:url("trip-logo.png") center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(212,175,98,.24))}
   .brand-name,.font-display{font-family:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif}
-  .brand-name{font-size:26px;line-height:1;font-weight:700;letter-spacing:.01em}
+  .brand-name{font-size:26px;line-height:1;font-weight:700;letter-spacing:.12em}
   .brand-poker{color:var(--cream)}
-  .brand-trip{color:#2ab67a;-webkit-text-stroke:1px var(--gold);paint-order:stroke fill}
+  .brand-trip{color:var(--gold)}
   .nav-list{display:flex;gap:24px;list-style:none;padding:0;margin:0;font-size:14px}
   .languages{display:flex;align-items:center;flex-shrink:0;font-size:14px;font-weight:600;letter-spacing:.08em}
   .language-wrap{display:flex;align-items:center}
   .language-wrap+ .language-wrap:before{content:"|";padding:0 6px;color:rgba(166,139,79,.4)}
   .languages button{border:0;border-radius:4px;background:none;color:var(--cream);cursor:pointer;padding:4px 6px}
   .languages button:hover,.languages button.active{color:var(--gold)}
-  .hero{border-bottom:1px solid rgba(166,139,79,.15)}
-  .hero-company{max-width:1000px;margin:28px auto 8px;text-align:center;color:var(--gold);font-family:"Noto Serif Armenian","Cormorant Garamond",Georgia,serif;font-size:clamp(22px,3vw,34px);font-weight:600;line-height:1.35}
-  .hero-grid{display:grid;grid-template-columns:1fr;align-items:center;gap:24px;padding-top:24px;padding-bottom:32px}
-  .kicker{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.08em}
-  .hero h1{display:flex;align-items:center;font-size:clamp(54px,7vw,80px);line-height:1;font-weight:700;letter-spacing:-.03em;margin:0 0 16px}
+  .hero{border-bottom:1px solid var(--line)}
+  .hero-company{max-width:1000px;margin:8px auto 20px;text-align:center;color:var(--gold);font-family:"Noto Serif Armenian","Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2.5vw,30px);font-weight:600;line-height:1.5;letter-spacing:.08em}
+  .hero-grid{display:grid;grid-template-columns:1fr;align-items:center;gap:8px;padding-top:20px;padding-bottom:32px}
+  .hero-copy{text-align:center}
+  .kicker{color:#b7a77e;font-size:11px;font-weight:600;letter-spacing:.18em}
+  .hero h1{display:flex;align-items:center;justify-content:center;font-size:clamp(54px,7vw,80px);line-height:1;font-weight:700;letter-spacing:.06em;margin:0 0 16px}
   .hero h1 img{flex:0 0 auto;width:.72em;height:.72em;vertical-align:-.08em;margin-right:12px}
-  .hero-intro{max-width:540px;margin-bottom:24px;font-size:24px;line-height:1.6}
-  .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:512px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+  .hero-intro{max-width:640px;margin:0 auto 24px;font-size:24px;line-height:1.6}
+  .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px;margin:auto;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
   .hero-facts>div+div{border-left:1px solid var(--line)}
   .hero-facts dt{font-size:11px}
-  .hero-facts dd,.detail-facts dd{font-family:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;color:var(--gold);font-size:20px}
-  .hero-image{width:min(100%,448px);margin:auto}
-  .hero-image img{display:block;width:100%;aspect-ratio:1;object-fit:contain;object-position:center;background:var(--ink);border:1px solid rgba(212,175,98,.3);border-radius:16px}
+  .hero-facts dd,.detail-facts dd{font-family:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;color:var(--cream);font-size:clamp(24px,3vw,34px);line-height:1.2}
+  .hero-image{grid-row:1;width:min(100%,380px);margin:0 auto}
+  .hero-image img{display:block;width:100%;height:auto;object-fit:contain;mix-blend-mode:lighten}
+  .hero-company{grid-row:2}
+  .hero-copy{grid-row:3}
   .section{padding:48px 0}
-  .section-bordered{border-top:1px solid rgba(166,139,79,.1)}
-  .open-section{border-bottom:1px solid rgba(166,139,79,.1)}
+  .section-bordered{border-top:1px solid var(--line)}
+  .open-section{border-bottom:1px solid var(--line)}
   .section-heading{margin-bottom:20px}
   .section-heading .kicker{margin-bottom:6px}
   h2{color:var(--gold);font-family:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;font-size:30px;line-height:1.2}
+  .event-title{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:.14em;line-height:1.05;background:linear-gradient(110deg,#f3dfa5,#c79a43 52%,#f3dfa5);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .open-label{display:block;margin-top:8px;color:#b7a77e;font-size:12px;font-weight:600;letter-spacing:.24em}
   h3{color:var(--gold);font-family:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif}
-  .panel{border:1px solid rgba(166,139,79,.25);border-radius:16px;background:var(--ink)}
+  .panel{position:relative;border:1px solid rgba(212,175,98,.55);border-radius:3px;background:rgba(5,25,19,.52)}
+  .panel:before,.panel:after,.game-card:before,.game-card:after{position:absolute;z-index:1;color:var(--gold);font-size:11px;line-height:1;content:"◆";text-shadow:0 0 8px rgba(212,175,98,.35)}
+  .panel:before,.game-card:before{top:-6px;left:-5px}
+  .panel:after,.game-card:after{right:-5px;bottom:-6px}
   .open-panel{display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:20px;padding:20px}
-  .open-panel h2{font-size:30px;letter-spacing:.06em;margin-bottom:8px}
+  .open-panel h2{margin-bottom:8px}
   .open-panel-intro{font-size:18px;line-height:1.6;margin-bottom:16px}
   .detail-facts{display:grid;grid-template-columns:1fr;gap:8px}
-  .action{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--ink);font-weight:600;border-radius:8px;padding:12px 20px;white-space:nowrap}
-  .action:hover{background:#c2a665;color:var(--ink)}
+  .action{display:inline-flex;align-items:center;justify-content:center;background:#061b15;color:var(--gold);border:1px solid var(--gold);font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;padding:12px 20px;white-space:nowrap}
+  .action:hover{background:var(--gold);color:var(--ink)}
   .action-lg{padding:14px 22px}
-  .process-list{display:grid;grid-template-columns:1fr;gap:1px;overflow:hidden;border:1px solid rgba(166,139,79,.15);border-radius:16px;background:rgba(166,139,79,.15);padding:0;list-style:none}
-  .process-list li{background:rgba(6,33,28,.95);padding:20px}
-  .process-number{color:rgba(166,139,79,.75);font-size:36px}
+  .process-list{display:grid;grid-template-columns:1fr;gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:var(--line);padding:0;list-style:none}
+  .process-list li{background:rgba(5,25,19,.96);padding:20px}
+  .process-number{color:var(--cream);font-size:36px}
   .process-list p{margin-top:8px;line-height:1.6}
   .fee-note{display:flex;gap:12px;margin-top:12px;padding:16px;border:1px solid rgba(166,139,79,.3);border-radius:16px;font-size:18px;line-height:1.6}
   .fee-icon{font-size:24px}
   .game-grid,.rule-grid,.structure-grid{display:grid;grid-template-columns:1fr;gap:12px}
-  .game-card{position:relative;min-height:178px;padding:20px;border:1px solid rgba(166,139,79,.2);border-radius:16px;overflow:hidden}
+  .game-card{position:relative;min-height:178px;padding:20px;border:1px solid rgba(212,175,98,.55);border-radius:3px;background:rgba(5,25,19,.52);overflow:hidden}
   .suit{position:absolute;right:16px;top:8px;color:rgba(166,139,79,.4);font-size:48px}
   .game-card p:first-of-type{font-size:12px;font-weight:600;letter-spacing:.12em;margin-bottom:8px}
   .game-card h3{font-size:24px;margin-bottom:8px}
   .game-card p:last-child{line-height:1.6}
-  .freezeout{display:flex;align-items:center;gap:24px;margin-top:16px;padding:16px;border:1px solid rgba(166,139,79,.2);border-radius:16px}
+  .freezeout{display:flex;align-items:center;gap:24px;margin-top:16px;padding:16px;border:1px solid rgba(212,175,98,.4);border-radius:3px;background:rgba(5,25,19,.45)}
   .freezeout h3{font-size:20px;letter-spacing:.1em;flex-shrink:0}
   .rule-card{padding:20px}
   .rule-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -94,7 +102,7 @@
   .rating-list small{font-size:13px}
   .rating-note{margin-top:12px;font-size:14px;line-height:1.5}
   .structure-card{text-align:center;padding:20px}
-  .structure-card strong{display:block;color:var(--gold);font-family:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;font-size:60px;line-height:1}
+  .structure-card strong{display:block;color:var(--cream);font-family:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;font-size:60px;line-height:1}
   .structure-card .kicker{margin:6px 0 10px}
   .club-section{text-align:center}
   .club-contacts{display:flex;align-items:center;flex-direction:column;gap:12px;margin-top:20px}
@@ -103,8 +111,8 @@
   footer{border-top:1px solid rgba(166,139,79,.15);background:var(--ink)}
   .footer-inner{display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
   .footer-brand{display:flex;align-items:center;gap:16px}
-  .footer-brand .brand-mark{width:72px;height:72px;background-size:96px auto}
-  .footer-name{color:var(--gold);letter-spacing:.2em}
+  .footer-brand .brand-mark{width:72px;height:72px}
+  .footer-name{color:var(--gold);letter-spacing:.3em}
   .footer-brand p:last-child,.footer-contact{font-size:14px}
   .footer-contact{line-height:1.7}
   .footer-contact-links{display:flex;gap:16px}
@@ -112,9 +120,9 @@
   @media(max-width:1023px){.nav{display:none}}
   @media(min-width:640px){.hero-grid{gap:32px;padding-top:48px;padding-bottom:48px}.detail-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.process-list{grid-template-columns:repeat(2,1fr)}.game-grid,.rule-grid,.structure-grid{gap:16px}.open-panel{padding:24px}.open-panel-intro{margin-bottom:16px}.club-contacts{align-items:initial;flex-direction:row;gap:32px}.footer-inner{align-items:center;flex-direction:row;gap:24px}.footer-contact{text-align:right}.footer-contact-links{justify-content:flex-end}}
   @media(min-width:768px){.hero h1{font-size:60px}.game-grid,.rule-grid,.structure-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(min-width:1024px){.hero-grid{grid-template-columns:1.15fr 1fr}.open-panel{align-items:center;flex-direction:row;gap:28px}.open-panel>.action{align-self:center}.process-list{grid-template-columns:repeat(3,1fr)}.rating-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  @media(min-width:1024px){.open-panel{align-items:center;flex-direction:row;gap:28px}.open-panel>.action{align-self:center}.process-list{grid-template-columns:repeat(3,1fr)}.rating-grid{grid-template-columns:1fr 1fr;gap:32px}}
   @media(max-width:767px){.hero h1{font-size:42px}.hero-intro{font-size:20px}.hero-image{max-width:448px}.section{padding:36px 0}.game-grid,.rule-grid,.structure-grid{grid-template-columns:1fr}.action{align-self:flex-start}}
-  @media(max-width:420px){.brand{gap:6px}.brand-mark{width:48px;height:52px;background-size:78px auto}.brand-name{font-size:21px}.languages{font-size:12px}.language-wrap+ .language-wrap:before{padding:0 3px}.hero h1{font-size:36px}.hero-company{font-size:20px;margin-top:20px}.hero-facts dd{font-size:17px}.freezeout{align-items:flex-start;flex-direction:column;gap:8px}}
+  @media(max-width:420px){.brand{gap:6px}.brand-mark{width:48px;height:52px}.brand-name{font-size:21px}.languages{font-size:12px}.language-wrap+ .language-wrap:before{padding:0 3px}.hero h1{font-size:36px}.hero-company{font-size:20px;margin-top:20px}.hero-facts dd{font-size:22px}.freezeout{align-items:flex-start;flex-direction:column;gap:8px}}
   </style>
 </head>
 <body>
@@ -234,15 +242,15 @@ function home() {
   </div></header>
   <main>
     <section id="top" class="hero"><div class="container">
-      <p class="hero-company">${w.company}</p>
       <div class="hero-grid">
-      <div><h1><img src="trip-cup.svg" alt="" aria-hidden="true"><span class="brand-poker">Poker</span><span class="brand-trip">Trip</span></h1>
+      <div class="hero-image"><img src="trip-logo.png" alt="${language === 'hy' ? 'TRIP — Intellectual Sport Poker Club լոգո' : language === 'ru' ? 'Логотип TRIP — Intellectual Sport Poker Club' : 'TRIP — Intellectual Sport Poker Club logo'}"></div>
+      <p class="hero-company">${w.company}</p>
+      <div class="hero-copy"><h1><img src="trip-cup.svg" alt="" aria-hidden="true"><span class="brand-poker">Poker</span><span class="brand-trip">Trip</span></h1>
       <p class="hero-intro">${w.intro}</p>
       <dl class="hero-facts"><div><dt class="kicker">${w.opening}</dt><dd>${w.date}</dd></div><div><dt class="kicker">${w.start}</dt><dd>18:00</dd></div><div><dt class="kicker">${w.stack}</dt><dd>20 000</dd></div></dl></div>
-      <div class="hero-image"><img src="trip-logo.png" alt="${language === 'hy' ? 'TRIP — Intellectual Sport Poker Club լոգո' : language === 'ru' ? 'Логотип TRIP — Intellectual Sport Poker Club' : 'TRIP — Intellectual Sport Poker Club logo'}"></div>
     </div></div></section>
     <section id="open-club" class="section open-section"><div class="container"><div class="panel open-panel"><div>
-      <h2>TRIP OPEN CLUB</h2><p class="open-panel-intro">${w.openIntro}</p>
+      <h2 class="event-title">TRIP OPEN CUP</h2><span class="open-label">TRIP OPEN CLUB</span><p class="open-panel-intro">${w.openIntro}</p>
       <dl class="detail-facts"><div><dt class="kicker">${w.when}</dt><dd>${w.date}</dd></div><div><dt class="kicker">${w.where}</dt><dd>${w.place}</dd></div><div><dt class="kicker">${w.format}</dt><dd>${w.game}</dd></div></dl>
     </div><a class="action action-lg" href="https://app.pokertrip.am">${w.register}</a></div></div></section>
     <section id="system" class="section"><div class="container">
@@ -251,7 +259,7 @@ function home() {
       <p class="fee-note"><span class="fee-icon" aria-hidden="true">💡</span><span>${w.fee}</span></p>
     </div></section>
     <section id="games" class="section section-bordered"><div class="container">
-      <div class="section-heading"><p class="kicker"><span style="color:var(--cream)">1.2</span> · ${w.gameLabel}</p><h2>${w.games}</h2></div>
+      <div class="section-heading"><p class="kicker"><span style="color:var(--cream)">1.2</span> · ${w.gameLabel}</p><h2 class="event-title">TRIP DAILY</h2><p class="open-label">${w.games}</p></div>
       <div class="game-grid">${w.gameCards.map(([name, title, text], i) => `<article class="game-card"><span class="suit" aria-hidden="true">${i ? '♥' : '♠'}</span><p>${name}</p><h3>${title}</h3><p>${text}</p></article>`).join('')}</div>
       <div class="freezeout"><h3>Freezeout</h3><p>${w.freezeout}</p></div>
     </div></section>
