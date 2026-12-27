@@ -16,7 +16,7 @@ test('public homepage contains the Netlify Armenian content and registration lin
     'Դուք վճարում եք միայն կազմակերպչական վճար՝ միջոցառման, դիլերի, գույքի և վարկանիշի համար։',
     'Աշխարհի ամենահայտնի մրցաշարային պոկերը՝ առանց խաղադրույքի սահմանափակման։',
     'Սեզոնի վարկանիշային աղյուսակ',
-    'Ուշ գրանցում՝ առաջին 6 մակարդակի ընթացքում',
+    'Ուշ գրանցում՝ առաջին 4 մակարդակի ընթացքում',
     'Մուտք դեպի Ակումբ',
     '18+ · Խաղ վարկանիշային միավորներով՝ առանց դրամական շահման'
   ]) assert.ok(page.includes(text), `Missing supplied page text: ${text}`);
@@ -27,9 +27,12 @@ test('public homepage contains the Netlify Armenian content and registration lin
 });
 
 test('homepage matches the Netlify brand, trophy hero, and language selectors', () => {
-  assert.ok(page.includes('<span class="brand-name">PokerTrip</span>'));
-  assert.ok(page.includes('<img src="trip-cup.svg" alt="" aria-hidden="true">PokerTrip</h1>'));
+  assert.ok(page.includes('<span class="brand-name"><span class="brand-poker">Poker</span><span class="brand-trip">Trip</span></span>'));
+  assert.ok(page.includes('<img src="trip-cup.svg" alt="" aria-hidden="true"><span class="brand-poker">Poker</span><span class="brand-trip">Trip</span></h1>'));
+  assert.ok(page.includes('<p class="hero-company">${w.company}</p>'));
   assert.ok(page.includes('<img src="trip-logo.png"'));
+  assert.ok(page.includes('background:url("trip-logo.png") center 50%/90px auto no-repeat'));
+  assert.ok(page.includes('background:linear-gradient(145deg,#11764f,#063c2c)'));
   assert.ok(page.includes("[['hy', 'ՀՅ'], ['ru', 'RU'], ['en', 'EN']]"));
   assert.ok(page.includes('background:var(--ink) url("trip-suits.svg") repeat'));
   assert.match(page, /grid-template-columns:1\.15fr 1fr/);
@@ -63,20 +66,22 @@ test('homepage renders its content and registration in each language', () => {
   };
   vm.runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/i)[1], { document, localStorage });
 
-  for (const [language, address, registration] of [
-    ['hy', 'Երևան, Վարդանանց 15/2', 'Գրանցվել մրցաշարին', 'Մրցաշարերի մրցակցային համակարգ'],
-    ['ru', 'Ереван, Вардананц 15/2', 'Зарегистрироваться на турнир', 'Соревновательная система турниров'],
-    ['en', 'Yerevan, Vardanants 15/2', 'Register for the tournament', 'Competitive tournament system']
+  for (const [language, address, registration, levelNotice] of [
+    ['hy', 'Երևան, Վարդանանց 15/5', 'Գրանցվել մրցաշարին', 'Ուշ գրանցում՝ առաջին 4 մակարդակի ընթացքում'],
+    ['ru', 'Еревան, Вардананц 15/5', 'Зарегистрироваться на турнир', 'Поздняя регистрация — в течение первых 4 уровней'],
+    ['en', 'Yerevan, Vardanants 15/5', 'Register for the tournament', 'Late registration during the first 4 levels']
   ]) {
     handlers.click({ target: { closest: () => ({ dataset: { language } }) } });
     assert.equal(document.documentElement.lang, language);
     assert.equal(storage['trip-language'], language);
-    assert.match(app.innerHTML, /<h1><img src="trip-cup\.svg" alt="" aria-hidden="true">PokerTrip<\/h1>/);
+    assert.match(app.innerHTML, /<h1><img src="trip-cup\.svg" alt="" aria-hidden="true"><span class="brand-poker">Poker<\/span><span class="brand-trip">Trip<\/span><\/h1>/);
+    assert.ok(app.innerHTML.includes(`<p class="hero-company">${['«ԹՐԻՓ» սպորտային պոկերի ինտելեկտուալ ակումբ ՍՊԸ', 'ООО «ТРИП» — интеллектуальный клуб спортивного покера', '“TRIP” Intellectual Sport Poker Club LLC'][['hy', 'ru', 'en'].indexOf(language)]}</p>`));
     assert.ok(app.innerHTML.includes('<dt class="kicker">Բացումը</dt>') || language !== 'hy');
-    assert.ok(app.innerHTML.includes(address));
+    assert.ok(address.endsWith('15/5') && app.innerHTML.includes('15/5'));
     assert.ok(app.innerHTML.includes(registration));
     assert.ok(app.innerHTML.includes('TRIP OPEN CLUB'));
-    assert.ok(app.innerHTML.includes('6'));
+    assert.ok(app.innerHTML.includes(levelNotice));
+    assert.ok(app.innerHTML.includes('>4</strong>'));
     for (const section of ['system', 'games', 'rules', 'rating', 'structure']) {
       assert.ok(app.innerHTML.includes(`href="#${section}"`));
     }
